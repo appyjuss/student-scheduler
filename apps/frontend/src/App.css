@@ -1,0 +1,32 @@
+.App {
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 2rem;
+}
+
+.App-header {
+  text-align: center;
+}
+
+.card {
+  padding: 2rem;
+  background-color: #1a1a1a;
+  border-radius: 8px;
+  margin-top: 2rem;
+}
+
+.success {
+  color: #4caf50;
+}
+
+.error {
+  color: #f44336;
+}
+
+pre {
+  text-align: left;
+  background-color: #2d2d2d;
+  padding: 1rem;
+  border-radius: 4px;
+  overflow-x: auto;
+}
