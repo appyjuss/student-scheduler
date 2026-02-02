@@ -1,8 +1,9 @@
 // Prisma Schema for Student Scheduler
-// This is the initial schema with a User model as a starting point
+// Core domain models for team scheduling
 
 generator client {
-  provider = "prisma-client-js"
+  provider      = "prisma-client-js"
+  binaryTargets = ["native", "debian-openssl-3.0.x"]
 }
 
 datasource db {
@@ -10,23 +11,51 @@ datasource db {
   url      = env("DATABASE_URL")
 }
 
-// Initial model - User/Team placeholder for Day 0
-model User {
-  id        String   @id @default(cuid())
-  email     String   @unique
-  name      String
-  createdAt DateTime @default(now())
-  updatedAt DateTime @updatedAt
-
-  @@map("users")
+model Team {
+  id         String      @id @default(uuid())
+  name       String
+  weekStart  DateTime
+  adminLink  String      @unique
+  students   Student[]
+  constraints Constraint?
+  createdAt  DateTime    @default(now())
 }
 
-model Team {
-  id          String   @id @default(cuid())
-  name        String
-  description String?
-  createdAt   DateTime @default(now())
-  updatedAt   DateTime @updatedAt
+model Student {
+  id             String         @id @default(uuid())
+  name           String
+  email          String         @unique
+  teamId         String
+  maxWeeklyHours Int
+  submissionLink String         @unique
+  team           Team           @relation(fields: [teamId], references: [id])
+  availabilities Availability[]
+  assignments    Assignment[]
+  createdAt      DateTime       @default(now())
+}
 
-  @@map("teams")
+model Availability {
+  id         String   @id @default(uuid())
+  studentId  String
+  day        String   // e.g., "Monday" or use DateTime range if preferred
+  startTime  DateTime
+  endTime    DateTime
+  preference String   // "AVAILABLE" | "PREFERRED"
+  student    Student  @relation(fields: [studentId], references: [id])
+}
+
+model Constraint {
+  id            String   @id @default(uuid())
+  teamId        String   @unique
+  requiredSlots Json     // e.g. [{day, start, end, minStudents}]
+  team          Team     @relation(fields: [teamId], references: [id])
+}
+
+model Assignment {
+  id         String   @id @default(uuid())
+  studentId  String
+  slotStart  DateTime
+  slotEnd    DateTime
+  scheduleId String   // for linking to generated schedule options
+  student    Student  @relation(fields: [studentId], references: [id])
 }

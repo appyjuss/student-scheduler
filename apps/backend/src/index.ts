@@ -55,6 +55,10 @@ app.use(express.urlencoded({ extended: true }));
 app.use("/health", healthRouter);
 app.use("/ready", healthRouter);
 
+// API routes
+import { teamRouter } from "./modules/team/team.routes";
+app.use("/teams", teamRouter);
+
 // Root endpoint
 app.get("/", (_req, res) => {
   logger.info({ requestId: rTracer.id() }, "Root endpoint called");
@@ -99,4 +103,4 @@ const server = app.listen(config.port, () => {
 // Export server instance
 export type { Express } from "express";
 
-export { app, server };
+export { app, server, logger };

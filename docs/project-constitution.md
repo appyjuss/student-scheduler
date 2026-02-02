@@ -39,6 +39,11 @@ These are **hard invariants**. Break them only via ADR + explicit approval (from
 - **Logging:** Pino only — no console.log. Structured JSON in prod.
 - **Error Handling:** Centralized middleware (Express). All errors logged with context (request ID).
 - **Testing:** 80% coverage minimum (Jest/Vitest). Unit for logic (e.g., greedy algorithm), integration for APIs, E2E for UI flows (Cypress).
+  - **Coverage Gates:**
+    - New code must maintain ≥80% coverage (measured per-PR/commit)
+    - CI fails if total coverage drops below threshold
+    - Agents must generate tests in same commit as implementation
+    - Exception: Prototypes can skip tests if flagged with `TODO: tests` + tracked issue
 - **Dependencies:**
   - Approve new ones manually (use Bundlephobia to check size <50KB gzipped).
   - Core only: React, Express, Prisma, Zod, Pino, date-fns, react-dnd.

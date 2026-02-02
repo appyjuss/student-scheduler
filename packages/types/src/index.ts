@@ -1,5 +1,9 @@
-// Placeholder for shared Zod schemas and inferred TypeScript types
-// Example: export const UserSchema = z.object({ ... });
-// export type User = z.infer<typeof UserSchema>;
+// Shared Zod schemas and inferred TypeScript types for Student Scheduler
 
-export const placeholder = "types";
+// Team schemas
+export {
+  CreateTeamInputSchema,
+  CreateTeamResponseSchema,
+  type CreateTeamInput,
+  type CreateTeamResponse,
+} from "./schemas/team";

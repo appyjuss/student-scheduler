@@ -25,7 +25,7 @@ router.get("/", (_req, res) => {
  * Readiness check endpoint
  * Returns 200 if server is ready to accept requests (DB connected)
  */
-router.get("/ready", (req, res) => {
+router.get("/ready", (_req, res) => {
   const requestId = rTracer.id();
   logger.info({ requestId }, "Readiness check called");
 
