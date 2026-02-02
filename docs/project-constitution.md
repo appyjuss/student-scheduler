@@ -50,6 +50,11 @@ These are **hard invariants**. Break them only via ADR + explicit approval (from
   - No auto-adds by agents (e.g., no ShadCN/UI kits unless ADR justifies).
   - Audit weekly: `pnpm audit --fix`.
 - **Commit Hygiene:** Conventional Commits (feat/fix/refactor). Pre-commit: lint + test + tsc.
+- **Pre-commit Hooks:**
+  - **Lint-staged config:** Only runs `prettier --write` (installed at root via pnpm)
+  - **Why not ESLint in pre-commit?** ESLint lives in workspace packages, not root. Run `pnpm -r lint` manually before commits or rely on CI
+  - **Config location:** `.lintstagedrc.json` must use `pnpm exec prettier` to avoid PATH issues
+  - **Manual quality checks:** Always run `pnpm -r type-check && pnpm -r lint && pnpm -r test` before pushing
 - **Agent Workflow:**
   - Prompt agents with: "Generate code adhering to Project Constitution rules X,Y,Z. No new deps. Use Pino for logs."
   - Review 100%: Run locally, check for violations, regenerate if needed.
